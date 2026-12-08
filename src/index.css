@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #FAF1F3;
+  --bg-surface: #FFF9FA;
+  --pink-ceramic: #E7B8C6;
+  --pink-blush: #F4DCE3;
+  --pink-deep: #B55876;
+  --ink-primary: #26151C;
+  --ink-muted: #6E505B;
+  --border-hairline: rgba(181, 88, 118, 0.22);
+
+  --font-serif: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+}
+
+#root {
+  min-height: 100dvh;
+  position: relative;
+}
+
+/* Editorial Ceramic Pink Canvas & Paper Grain */
+.editorial-stage {
+  min-height: 100dvh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--bg-canvas);
+  isolation: isolate;
+}
+
+/* Soft, static ceramic pink top-corner glow */
+.editorial-stage::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 92% 4%, rgba(231, 184, 198, 0.42) 0%, rgba(231, 184, 198, 0.14) 28%, rgba(250, 241, 243, 0) 60%),
+    radial-gradient(circle at 8% 96%, rgba(244, 220, 227, 0.45) 0%, rgba(250, 241, 243, 0) 52%);
+}
+
+/* 2.5% opacity subtle SVG paper-grain texture */
+.paper-grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Magazine poster container (mobile-first, iPad & desktop responsive editorial frame) */
+.magazine-frame {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background-color: transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 540px) {
+  .editorial-stage {
+    padding:
+      max(20px, env(safe-area-inset-top))
+      max(20px, env(safe-area-inset-right))
+      max(20px, env(safe-area-inset-bottom))
+      max(20px, env(safe-area-inset-left));
+    justify-content: center;
+  }
+
+  .magazine-frame {
+    min-height: min(760px, calc(100dvh - 48px));
+    max-height: calc(100dvh - 48px);
+    background-color: rgba(255, 249, 250, 0.72);
+    border: 1px solid var(--border-hairline);
+    border-radius: 22px;
+    box-shadow:
+      0 24px 60px -28px rgba(38, 21, 28, 0.14),
+      0 2px 10px -2px rgba(181, 88, 118, 0.08);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+}
+
+/* iPad portrait & landscape editorial spread */
+@media (min-width: 768px) {
+  .magazine-frame {
+    max-width: 700px;
+    min-height: min(700px, calc(100dvh - 48px));
+  }
+
+  .magazine-frame.magazine-frame--result {
+    max-width: 840px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+.font-body {
+  font-family: var(--font-sans);
+}
+
+/* Tactile Option Card */
+.option-card {
+  min-height: 54px;
+  border-radius: 14px;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+  user-select: none;
+}
+
+@media (hover: hover) {
+  .option-card:hover:not([data-selected="true"]) {
+    background-color: var(--pink-blush);
+    border-color: rgba(181, 88, 118, 0.42);
+  }
+}
+
+.option-card:active {
+  transform: scale(0.985);
+}
+
+.option-card[data-selected="true"] {
+  background-color: var(--pink-ceramic);
+  border-color: var(--pink-deep);
+  box-shadow: inset 0 0 0 1px rgba(255, 249, 250, 0.65);
+  animation: tactile-select 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes tactile-select {
+  0% {
+    transform: scale(0.985);
+  }
+  65% {
+    transform: scale(1.006);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Smooth question enter transitions */
+@keyframes slide-enter-next {
+  from {
+    opacity: 0;
+    transform: translate3d(18px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slide-enter-prev {
+  from {
+    opacity: 0;
+    transform: translate3d(-18px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-enter-next {
+  animation: slide-enter-next 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-enter-prev {
+  animation: slide-enter-prev 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-rise {
+  animation: fade-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Pink rhythm wave during 1.2s calculating transition */
+@keyframes rhythm-wave {
+  0%, 100% {
+    transform: scaleY(0.32);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.rhythm-bar {
+  width: 2.5px;
+  height: 28px;
+  border-radius: 999px;
+  background-color: var(--pink-deep);
+  transform-origin: center;
+  animation: rhythm-wave 950ms cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Safe area padding utility */
+.safe-bottom-pad {
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+}
+
+.safe-top-pad {
+  padding-top: max(16px, env(safe-area-inset-top));
+}

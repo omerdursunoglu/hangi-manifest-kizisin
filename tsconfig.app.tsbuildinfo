@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/memberportrait.tsx","./src/data/memberphotos.ts","./src/data/members.ts","./src/data/questions.ts","./src/utils/quizengine.ts","./src/utils/storycardgenerator.ts"],"version":"5.9.3"}
