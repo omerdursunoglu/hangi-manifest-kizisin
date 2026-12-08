@@ -121,7 +121,7 @@ function EditorialMonogramCard({ member }: { member: ManifestMember }) {
       />
 
       <div className="w-full flex items-center justify-between pt-1 px-1">
-        <span className="ml-auto text-[10px] tracking-[0.18em] uppercase font-medium text-[var(--ink-muted)]">
+        <span className="ml-auto text-[11.5px] tracking-[0.16em] uppercase font-semibold text-[var(--ink-muted)]">
           {member.zodiac}
         </span>
       </div>
@@ -132,20 +132,20 @@ function EditorialMonogramCard({ member }: { member: ManifestMember }) {
           className="w-24 h-24 rounded-full flex items-center justify-center mb-4"
           style={{
             border: `1.5px solid ${member.colorHex}`,
-            backgroundColor: 'rgba(255, 249, 250, 0.78)',
+            backgroundColor: 'rgba(255, 249, 250, 0.85)',
           }}
         >
           <span
-            className="font-editorial text-[40px] leading-none italic font-medium"
+            className="font-editorial text-[40px] leading-none italic font-semibold"
             style={{ color: 'var(--ink-primary)' }}
           >
             {member.initials}
           </span>
         </div>
-        <p className="font-editorial text-[22px] leading-tight text-[var(--ink-primary)]">
+        <p className="font-editorial font-semibold text-[24px] leading-tight text-[var(--ink-primary)]">
           {member.name}
         </p>
-        <p className="mt-1.5 text-[11px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+        <p className="mt-2 text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--ink-muted)]">
           {member.role}
         </p>
       </div>

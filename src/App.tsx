@@ -171,10 +171,10 @@ export function App() {
         {phase === 'intro' && (
           <section className="flex-1 flex flex-col justify-between px-6 safe-top-pad safe-bottom-pad animate-fade-rise">
             <header className="pt-2 flex items-center justify-between border-b pb-3.5 border-[var(--border-hairline)]">
-              <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[var(--ink-muted)]">
+              <span className="text-[12px] font-semibold tracking-[0.2em] uppercase text-[var(--ink-muted)]">
                 MANIFEST
               </span>
-              <span className="text-[11px] font-medium tracking-[0.16em] uppercase text-[var(--pink-deep)]">
+              <span className="text-[12px] font-semibold tracking-[0.16em] uppercase text-[var(--pink-deep)]">
                 10 SORU
               </span>
             </header>
@@ -199,11 +199,11 @@ export function App() {
                 ))}
               </div>
 
-              <h1 className="font-editorial text-[40px] sm:text-[44px] md:text-[50px] leading-[1.06] font-medium text-[var(--ink-primary)] tracking-[-0.025em]">
+              <h1 className="font-editorial text-[40px] sm:text-[46px] md:text-[52px] leading-[1.08] font-semibold text-[var(--ink-primary)] tracking-[-0.02em]">
                 Hangi Manifest Kızısın?
               </h1>
 
-              <p className="mt-5 max-w-[330px] md:max-w-[440px] text-[15px] md:text-[16px] leading-[1.6] text-[var(--ink-muted)]">
+              <p className="mt-5 max-w-[340px] md:max-w-[460px] text-[15.5px] md:text-[16.5px] leading-[1.68] text-[#452D36]">
                 Sahne enerjinden kriz anındaki reflekslerine, arkadaşlık bağlarından
                 hayallerine kadar seni yansıtan seçimleri yap; hangi Manifest üyesiyle
                 aynı frekansta olduğunu keşfet.
@@ -211,16 +211,16 @@ export function App() {
 
               {/* İnce dergi künye listesi */}
               <div
-                className="mt-8 w-full max-w-[340px] md:max-w-[460px] py-3.5 px-4 rounded-[14px]"
+                className="mt-8 w-full max-w-[350px] md:max-w-[470px] py-4 px-4 rounded-[14px]"
                 style={{
                   backgroundColor: 'var(--bg-surface)',
                   border: '1px solid var(--border-hairline)',
                 }}
               >
-                <p className="text-[11px] tracking-[0.14em] uppercase text-[var(--ink-muted)] mb-2">
+                <p className="text-[11.5px] font-semibold tracking-[0.14em] uppercase text-[var(--ink-muted)] mb-2">
                   ALTI ENERJİ, TEK SAHNE
                 </p>
-                <p className="font-editorial italic text-[15px] leading-relaxed text-[var(--ink-primary)]">
+                <p className="font-editorial italic font-medium text-[16px] md:text-[17px] leading-[1.65] tracking-normal text-[var(--ink-primary)]">
                   Esin Bahat · Hilal Yelekçi · Lidya Pınar · Mina Solak · Sueda Uluca · Zeynep Sude Oktay
                 </p>
               </div>
@@ -249,11 +249,11 @@ export function App() {
           <section className="flex-1 flex flex-col px-5 sm:px-6 pt-4 safe-bottom-pad">
             {/* Üst editoryal başlık ve sayaç */}
             <header className="flex items-center justify-between pb-3.5 border-b border-[var(--border-hairline)]">
-              <span className="font-editorial text-[16px] font-medium text-[var(--ink-primary)]">
+              <span className="font-editorial text-[17px] font-semibold text-[var(--ink-primary)]">
                 Hangi Manifest Kızısın?
               </span>
               <span
-                className="font-editorial italic text-[15px] tabular-nums"
+                className="font-editorial italic font-semibold text-[16px] tabular-nums"
                 style={{ color: 'var(--pink-deep)' }}
               >
                 {formattedCounter}
@@ -268,7 +268,7 @@ export function App() {
               }`}
             >
               <div>
-                <h2 className="font-editorial text-[22px] sm:text-[24px] md:text-[27px] leading-[1.28] font-medium text-[var(--ink-primary)] mb-5 md:mb-6">
+                <h2 className="font-editorial text-[23px] sm:text-[26px] md:text-[28px] leading-[1.35] font-semibold text-[var(--ink-primary)] mb-5 md:mb-6">
                   {currentQuestion.prompt}
                 </h2>
 
@@ -287,10 +287,10 @@ export function App() {
                         aria-checked={isSelected}
                         data-selected={isSelected ? 'true' : 'false'}
                         onClick={() => handleSelectOption(option)}
-                        className="option-card w-full md:min-h-[76px] text-left px-3.5 py-3 md:px-4 md:py-3.5 flex items-center gap-3"
+                        className="option-card w-full md:min-h-[78px] text-left px-3.5 py-3.5 md:px-4 md:py-4 flex items-center gap-3"
                       >
                         <span
-                          className="w-6 h-6 rounded-full shrink-0 flex items-center justify-center text-[11px] font-semibold transition-colors"
+                          className="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-[12px] font-semibold transition-colors"
                           style={{
                             backgroundColor: isSelected
                               ? 'var(--pink-deep)'
@@ -300,7 +300,7 @@ export function App() {
                         >
                           {OPTION_LABELS[idx]}
                         </span>
-                        <span className="text-[14px] leading-[1.42] font-normal">
+                        <span className="text-[15px] md:text-[15.5px] leading-[1.52] font-normal text-[var(--ink-primary)]">
                           {option.text}
                         </span>
                       </button>
@@ -315,7 +315,7 @@ export function App() {
                   type="button"
                   onClick={handlePrevQuestion}
                   disabled={currentIndex === 0 || pendingOptionId !== null}
-                  className="min-h-[44px] px-3.5 rounded-[10px] inline-flex items-center gap-1.5 text-[13px] font-medium transition-opacity cursor-pointer disabled:opacity-30 disabled:cursor-default"
+                  className="min-h-[44px] px-4 rounded-[10px] inline-flex items-center gap-1.5 text-[14px] font-medium transition-opacity cursor-pointer disabled:opacity-30 disabled:cursor-default"
                   style={{
                     color: 'var(--ink-muted)',
                     border: '1px solid var(--border-hairline)',
@@ -331,7 +331,7 @@ export function App() {
                     type="button"
                     onClick={handleNextExistingQuestion}
                     disabled={pendingOptionId !== null}
-                    className="min-h-[44px] px-4 rounded-[10px] inline-flex items-center gap-1.5 text-[13px] font-medium transition-transform active:scale-[0.985] cursor-pointer"
+                    className="min-h-[44px] px-4 rounded-[10px] inline-flex items-center gap-1.5 text-[14px] font-medium transition-transform active:scale-[0.985] cursor-pointer"
                     style={{
                       color: '#FFF9FA',
                       backgroundColor: 'var(--pink-deep)',
@@ -361,7 +361,7 @@ export function App() {
               <span className="rhythm-bar" style={{ animationDelay: '450ms' }} />
               <span className="rhythm-bar" style={{ animationDelay: '220ms' }} />
             </div>
-            <p className="font-editorial italic text-[22px] text-[var(--ink-primary)]">
+            <p className="font-editorial italic font-medium text-[23px] text-[var(--ink-primary)]">
               Cevapların bir araya geliyor...
             </p>
           </section>
@@ -371,11 +371,11 @@ export function App() {
         {phase === 'result' && result && (
           <section className="flex-1 flex flex-col px-5 sm:px-6 md:px-8 pt-5 safe-bottom-pad animate-fade-rise">
             <header className="flex items-center justify-between pb-3.5 border-b border-[var(--border-hairline)] mb-5 md:mb-6">
-              <span className="font-editorial text-[16px] font-medium text-[var(--ink-primary)]">
+              <span className="font-editorial text-[17px] font-semibold text-[var(--ink-primary)]">
                 Hangi Manifest Kızısın?
               </span>
               <span
-                className="px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-[0.06em]"
+                className="px-3 py-1 rounded-full text-[12px] font-semibold tracking-[0.05em]"
                 style={{
                   backgroundColor: 'var(--pink-deep)',
                   color: '#FFF9FA',
@@ -394,11 +394,11 @@ export function App() {
                 />
 
                 <div className="mt-5 text-center md:text-left">
-                  <h2 className="font-editorial text-[34px] sm:text-[38px] md:text-[34px] leading-[1.08] font-semibold text-[var(--ink-primary)]">
+                  <h2 className="font-editorial text-[34px] sm:text-[38px] md:text-[34px] leading-[1.1] font-semibold text-[var(--ink-primary)]">
                     {result.winner.name}
                   </h2>
                   <p
-                    className="mt-1.5 font-editorial italic text-[19px]"
+                    className="mt-1.5 font-editorial italic font-medium text-[20px] leading-[1.35]"
                     style={{ color: 'var(--pink-deep)' }}
                   >
                     {result.winner.title}
@@ -413,7 +413,7 @@ export function App() {
                     <MetaPill label={`Burç: ${result.winner.zodiac}`} />
                     <MetaPill label={result.winner.role} />
                   </div>
-                  <p className="mt-2.5 text-[12px] text-[var(--ink-muted)]">
+                  <p className="mt-2.5 text-[13px] font-medium text-[var(--ink-muted)]">
                     {result.winner.education}
                   </p>
                 </div>
@@ -421,7 +421,7 @@ export function App() {
 
               {/* Sağ Sütun (iPad'de editoryal analiz & aksiyonlar) */}
               <div className="md:col-span-7 flex flex-col">
-                <p className="text-[14px] md:text-[14.5px] leading-[1.65] text-[var(--ink-primary)] text-left">
+                <p className="text-[15px] md:text-[15.5px] leading-[1.7] text-[var(--ink-primary)] text-left">
                   {result.winner.summary}
                 </p>
 
@@ -433,17 +433,17 @@ export function App() {
                     border: '1px solid var(--border-hairline)',
                   }}
                 >
-                  <h3 className="font-editorial text-[20px] font-medium text-[var(--ink-primary)] mb-3">
+                  <h3 className="font-editorial text-[21px] font-semibold text-[var(--ink-primary)] mb-3.5">
                     Neden {result.winner.name} Çıktın?
                   </h3>
-                  <ul className="flex flex-col gap-3">
+                  <ul className="flex flex-col gap-3.5">
                     {result.reasons.map((item) => (
                       <li
                         key={item.questionId}
-                        className="flex items-start gap-2.5 text-[13.5px] leading-[1.55] text-[var(--ink-primary)]"
+                        className="flex items-start gap-2.5 text-[14.5px] md:text-[15px] leading-[1.65] text-[var(--ink-primary)]"
                       >
                         <span
-                          className="mt-[7px] w-1.5 h-1.5 rounded-full shrink-0"
+                          className="mt-[9px] w-1.5 h-1.5 rounded-full shrink-0"
                           style={{ backgroundColor: 'var(--pink-deep)' }}
                         />
                         <span>{item.snippet}</span>
@@ -460,20 +460,20 @@ export function App() {
                     border: '1px solid var(--border-hairline)',
                   }}
                 >
-                  <span className="block text-[10px] font-semibold tracking-[0.18em] uppercase text-[var(--pink-deep)] mb-2">
+                  <span className="block text-[11px] font-semibold tracking-[0.18em] uppercase text-[var(--pink-deep)] mb-2">
                     KENDİ AĞZINDAN
                   </span>
-                  <p className="font-editorial italic text-[19px] leading-[1.45] text-[var(--ink-primary)]">
+                  <p className="font-editorial italic font-medium text-[20px] md:text-[21px] leading-[1.52] tracking-normal text-[var(--ink-primary)]">
                     “{result.winner.quote}”
                   </p>
-                  <footer className="mt-2.5 text-[12px] font-medium text-[var(--ink-muted)]">
+                  <footer className="mt-3 text-[13px] font-medium text-[var(--ink-muted)]">
                     — {result.winner.name}, {result.winner.quoteSource}
                   </footer>
                 </blockquote>
 
                 {/* 4. İkinci Yansıma */}
                 <div
-                  className="mt-4 px-4 py-3 rounded-[12px] flex items-center justify-between gap-2 text-[13px]"
+                  className="mt-4 px-4 py-3.5 rounded-[12px] flex items-center justify-between gap-2 text-[14px]"
                   style={{
                     backgroundColor: 'var(--bg-surface)',
                     border: '1px solid var(--border-hairline)',
@@ -540,7 +540,7 @@ export function App() {
 function MetaPill({ label, dotColor }: { label: string; dotColor?: string }) {
   return (
     <span
-      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-medium"
+      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[13px] font-medium"
       style={{
         backgroundColor: 'var(--bg-surface)',
         color: 'var(--ink-primary)',

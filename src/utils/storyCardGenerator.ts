@@ -97,7 +97,7 @@ export async function generateAndDownloadStoryCard(
   ctx.stroke();
 
   // 2. Üst Dergi Başlığı
-  ctx.fillStyle = '#6E505B';
+  ctx.fillStyle = '#563B45';
   ctx.font = '600 24px "Plus Jakarta Sans", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('HANGİ MANIFEST KIZISIN?', CANVAS_W / 2, 114);
@@ -176,8 +176,8 @@ export async function generateAndDownloadStoryCard(
     ctx.fillText(winner.initials, CANVAS_W / 2, frameY + frameH / 2 - 36);
     ctx.textBaseline = 'alphabetic';
 
-    ctx.fillStyle = '#6E505B';
-    ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+    ctx.fillStyle = '#563B45';
+    ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
     ctx.fillText(winner.role.toUpperCase(), CANVAS_W / 2, frameY + frameH / 2 + 132);
   }
   ctx.restore();
@@ -220,8 +220,8 @@ export async function generateAndDownloadStoryCard(
   ctx.fillText(winner.title, CANVAS_W / 2, 1074);
 
   // Künye satırı
-  ctx.fillStyle = '#6E505B';
-  ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+  ctx.fillStyle = '#563B45';
+  ctx.font = '600 23px "Plus Jakarta Sans", sans-serif';
   ctx.fillText(
     `${winner.zodiac}  •  ${winner.education}  •  ${winner.role}`,
     CANVAS_W / 2,
@@ -237,24 +237,24 @@ export async function generateAndDownloadStoryCard(
   ctx.fillStyle = '#FFF9FA';
   drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 20);
   ctx.fill();
-  ctx.strokeStyle = 'rgba(181, 88, 118, 0.22)';
+  ctx.strokeStyle = 'rgba(181, 88, 118, 0.24)';
   ctx.lineWidth = 1.5;
   ctx.stroke();
 
   ctx.fillStyle = '#B55876';
-  ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+  ctx.font = '700 21px "Plus Jakarta Sans", sans-serif';
   ctx.textAlign = 'left';
   ctx.fillText(`NEDEN ${winner.firstName.toUpperCase()}?`, boxX + 36, boxY + 52);
 
   let cursorY = boxY + 98;
   ctx.fillStyle = '#26151C';
-  ctx.font = '400 24px "Plus Jakarta Sans", sans-serif';
+  ctx.font = '500 25px "Plus Jakarta Sans", sans-serif';
 
   for (const reason of reasons.slice(0, 2)) {
     const lines = wrapText(ctx, `•  ${reason.snippet}`, boxW - 72);
     for (const line of lines.slice(0, 3)) {
       ctx.fillText(line, boxX + 36, cursorY);
-      cursorY += 34;
+      cursorY += 36;
     }
     cursorY += 16;
   }
@@ -262,21 +262,21 @@ export async function generateAndDownloadStoryCard(
   // 6. Alıntı Kartı
   ctx.textAlign = 'center';
   ctx.fillStyle = '#26151C';
-  ctx.font = 'italic 400 30px "Bodoni Moda", Georgia, serif';
+  ctx.font = 'italic 500 31px "Bodoni Moda", Georgia, serif';
   const quoteLines = wrapText(ctx, `“${winner.quote}”`, CANVAS_W - 180);
   let quoteY = 1586;
   for (const qLine of quoteLines.slice(0, 3)) {
     ctx.fillText(qLine, CANVAS_W / 2, quoteY);
-    quoteY += 42;
+    quoteY += 44;
   }
 
-  ctx.fillStyle = '#6E505B';
-  ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
+  ctx.fillStyle = '#563B45';
+  ctx.font = '600 21px "Plus Jakarta Sans", sans-serif';
   ctx.fillText(`— ${winner.name}, ${winner.quoteSource}`, CANVAS_W / 2, quoteY + 14);
 
   // 7. Alt İkinci Yansıma Satırı
-  ctx.fillStyle = '#6E505B';
-  ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+  ctx.fillStyle = '#563B45';
+  ctx.font = '600 23px "Plus Jakarta Sans", sans-serif';
   ctx.fillText(
     `İkinci yansımanda %${secondaryPercent} ${secondaryMember.name} enerjisi var`,
     CANVAS_W / 2,
